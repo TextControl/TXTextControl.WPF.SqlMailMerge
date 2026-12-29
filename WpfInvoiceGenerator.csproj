@@ -1,0 +1,32 @@
+<Project
+    Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <PlatformTarget>x64</PlatformTarget>
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference
+            Include="TXTextControl.TextControl.WPF.SDK"
+            Version="34.0.5" />
+        <PackageReference
+            Include="Microsoft.Data.Sqlite.Core"
+            Version="10.0.15" />
+        <PackageReference
+            Include="SQLitePCLRaw.bundle_e_sqlite3"
+            Version="3.0.5" />
+        <PackageReference
+            Include="Microsoft.Data.SqlClient"
+            Version="6.1.7" />
+        <None
+            Update="Assets/**"
+            CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+    <Import
+        Project="$(BlogScreenshotsRoot)\integration\BlogScreenshots.targets"
+        Condition="'$(BlogScreenshotsRoot)' != ''" />
+</Project>
